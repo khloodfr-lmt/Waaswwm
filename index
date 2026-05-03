@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بطاقات العدسة الكاشفة</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdf6e8;
+    --ink: #1a1208;
+    --ink2: #6b5a3a;
+    --ink3: #7a6040;
+    --ink4: #5a4a2a;
+    --ink5: #b0986a;
+    --gold: #c8922a;
+    --sun-yellow: #f5c842;
+    --moon-blue: #7ab8e0;
+    --moon-dark: #3a6f9e;
+    --green: #4caf72;
+    --amber: #f5a623;
+    --red: #e05252;
+    --purple: #8b5cf6;
+    --card-shadow: 0 8px 32px rgba(26,18,8,0.15), 0 2px 8px rgba(26,18,8,0.1);
+    --tab-bg: white;
+    --tab-color: #7a6040;
+    --legend-bg: white;
+    --legend-color: #5a4a2a;
+    --footer-border: rgba(200,146,42,0.2);
+    --sound-bg: rgba(0,0,0,0.05);
+    --sound-border: rgba(0,0,0,0.15);
+  }
+
+html.dark {
+–bg: #12100a;
+–ink: #f0e8d0;
+–ink2: #c0a878;
+–ink3: #a08858;
+–ink4: #c0a070;
+–ink5: #705838;
+–gold: #e0a840;
+–card-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.3);
+–tab-bg: #2a2018;
+–tab-color: #c0a878;
+–legend-bg: #2a2018;
+–legend-color: #c0a878;
+–footer-border: rgba(200,146,42,0.1);
+–sound-bg: rgba(255,255,255,0.05);
+–sound-border: rgba(255,255,255,0.1);
+}
+
+- { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+font-family: ‘Cairo’, sans-serif;
+background: var(–bg);
+min-height: 100vh;
+color: var(–ink);
+transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* THEME TOGGLE */
+.theme-toggle {
+position: fixed;
+top: 1rem;
+left: 1rem;
+z-index: 100;
+background: var(–tab-bg);
+border: 2px solid var(–gold);
+border-radius: 50px;
+padding: 0.4rem 0.9rem;
+cursor: pointer;
+box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+transition: all 0.25s ease;
+display: flex;
+align-items: center;
+gap: 0.4rem;
+font-family: ‘Cairo’, sans-serif;
+font-size: 0.85rem;
+font-weight: 600;
+color: var(–tab-color);
+}
+.theme-toggle:hover { transform: scale(1.05); }
+
+/* HEADER */
+header {
+text-align: center;
+padding: 2.5rem 1rem 1.5rem;
+}
+header::after {
+content: ‘’;
+display: block;
+width: 120px;
+height: 3px;
+background: linear-gradient(90deg, transparent, var(–gold), transparent);
+margin: 1rem auto 0;
+}
+header h1 {
+font-family: ‘Amiri’, serif;
+font-size: clamp(2rem, 5vw, 3.2rem);
+font-weight: 700;
+color: var(–ink);
+line-height: 1.2;
+}
+header h1 span { color: var(–gold); }
+header p {
+font-size: 1rem;
+color: var(–ink2);
+margin-top: 0.5rem;
+font-weight: 300;
+}
+.magnifier-icon {
+font-size: 2rem;
+display: inline-block;
+animation: pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse {
+0%,100% { transform: scale(1) rotate(0deg); }
+50%      { transform: scale(1.1) rotate(-8deg); }
+}
+
+/* TABS */
+.tabs {
+display: flex;
+justify-content: center;
+gap: 0.5rem;
+flex-wrap: wrap;
+padding: 0 1rem 1.5rem;
+}
+.tab-btn {
+font-family: ‘Cairo’, sans-serif;
+font-size: 0.9rem;
+font-weight: 600;
+padding: 0.5rem 1.2rem;
+border: 2px solid transparent;
+border-radius: 50px;
+cursor: pointer;
+transition: all 0.25s ease;
+background: var(–tab-bg);
+color: var(–tab-color);
+}
+.tab-btn:hover { transform: translateY(-2px); }
+.tab-btn.active-sun    { background:#f5c842; border-color:#d4a800; color:#5a3e00; box-shadow:0 4px 12px rgba(245,200,66,0.4); }
+.tab-btn.active-madd   { background:#d4edda; border-color:#4caf72; color:#1a5c30; box-shadow:0 4px 12px rgba(76,175,114,0.3); }
+.tab-btn.active-ta     { background:#fdecea; border-color:#e05252; color:#8b1a1a; box-shadow:0 4px 12px rgba(224,82,82,0.3); }
+.tab-btn.active-tanwin { background:#ede9fe; border-color:#8b5cf6; color:#4c1d95; box-shadow:0 4px 12px rgba(139,92,246,0.3); }
+
+/* SECTIONS */
+.section { display: none; }
+.section.active { display: block; }
+
+.section-title {
+text-align: center;
+margin-bottom: 2rem;
+padding: 0 1rem;
+}
+.section-title h2 {
+font-family: ‘Amiri’, serif;
+font-size: 1.8rem;
+color: var(–ink);
+}
+.section-title p {
+font-size: 0.9rem;
+color: var(–ink3);
+margin-top: 0.3rem;
+}
+
+/* LEGEND */
+.legend {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 0.5rem;
+padding: 0 1rem 1.5rem;
+max-width: 700px;
+margin: 0 auto;
+}
+.legend-item {
+display: flex;
+align-items: center;
+gap: 0.4rem;
+font-size: 0.78rem;
+color: var(–legend-color);
+background: var(–legend-bg);
+padding: 0.3rem 0.7rem;
+border-radius: 20px;
+box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+}
+.legend-dot { width:12px; height:12px; border-radius:50%; }
+
+/* CARDS GRID */
+.cards-grid {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 1.5rem;
+padding: 0 1.5rem 3rem;
+max-width: 1100px;
+margin: 0 auto;
+}
+
+/* CARD BASE */
+.card { position: relative; width: 200px; cursor: pointer; }
+.card-inner { position: relative; width: 100%; }
+
+.card-front, .card-back {
+border-radius: 20px;
+padding: 1.5rem 1rem;
+box-shadow: var(–card-shadow);
+min-height: 200px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+position: relative;
+overflow: hidden;
+width: 100%;
+}
+.card-back { display: none; }
+.card.flipped .card-front { display: none; }
+.card.flipped .card-back {
+display: flex;
+animation: reveal 0.3s ease;
+}
+@keyframes reveal {
+from { opacity:0; transform:scale(0.95); }
+to   { opacity:1; transform:scale(1); }
+}
+
+/* CARD ELEMENTS */
+.window-cutout {
+position: absolute;
+top: 10px; left: 10px;
+width: 40px; height: 30px;
+border-radius: 6px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1rem;
+font-weight: 900;
+z-index: 2;
+}
+.card-word {
+font-family: ‘Amiri’, serif;
+font-size: 2.4rem;
+font-weight: 700;
+line-height: 1.3;
+z-index: 1;
+}
+.card-hint { font-size: 0.7rem; margin-top: 0.5rem; opacity: 0.6; font-weight: 300; }
+.card-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+.card-back-title { font-family: ‘Amiri’, serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; }
+.card-back-rule { font-size: 0.82rem; line-height: 1.7; }
+.tap-indicator {
+position: absolute;
+bottom: 10px; left: 50%;
+transform: translateX(-50%);
+font-size: 0.65rem;
+opacity: 0.45;
+font-weight: 300;
+white-space: nowrap;
+}
+.dots-pattern {
+position: absolute;
+top:0; left:0; right:0; bottom:0;
+background-image: radial-gradient(circle, rgba(0,0,0,0.04) 1px, transparent 1px);
+background-size: 12px 12px;
+border-radius: inherit;
+pointer-events: none;
+}
+.rule-badge {
+display: inline-block;
+padding: 0.2rem 0.7rem;
+border-radius: 20px;
+font-size: 0.72rem;
+font-weight: 700;
+margin-top: 0.4rem;
+}
+.rule-highlight {
+display: inline-block;
+padding: 0 4px;
+border-radius: 4px;
+font-weight: 700;
+}
+.sound-test {
+background: var(–sound-bg);
+border: 1px dashed var(–sound-border);
+border-radius: 10px;
+padding: 0.5rem 0.8rem;
+font-size: 0.75rem;
+margin-top: 0.5rem;
+line-height: 1.6;
+}
+
+/* SHAMS */
+.card-sun .card-front { background: linear-gradient(145deg,#fffde7,#fff9c4); border: 3px solid #f5c842; }
+.card-sun .card-back  { background: linear-gradient(145deg,#fff8e1,#fffde7); border: 3px solid #f5c842; }
+.card-sun .card-word .lam-highlight { color: #e67e00; }
+.card-sun .card-word .shaddah-letter { color: #c0392b; font-weight: 900; }
+.card-sun .window-cutout { background: #f5c842; color: #5a3e00; }
+.card-sun .card-front::before { content:‘☀’; position:absolute; top:-5px; right:-5px; font-size:3rem; opacity:0.07; }
+
+html.dark .card-sun .card-front { background: linear-gradient(145deg,#2a2408,#332c08); border-color:#c8a020; }
+html.dark .card-sun .card-back  { background: linear-gradient(145deg,#2e2808,#2a2408); border-color:#c8a020; }
+
+/* QAMAR */
+.card-moon .card-front { background: linear-gradient(145deg,#e8f4fd,#ddeeff); border: 3px solid #7ab8e0; }
+.card-moon .card-back  { background: linear-gradient(145deg,#ddeeff,#e8f4fd); border: 3px solid #7ab8e0; }
+.card-moon .card-word .lam-highlight { color: #3a6f9e; font-weight: 700; }
+.card-moon .window-cutout { background: #7ab8e0; color: white; }
+.card-moon .card-front::before { content:‘🌙’; position:absolute; top:-2px; right:5px; font-size:2.5rem; opacity:0.15; }
+
+html.dark .card-moon .card-front { background: linear-gradient(145deg,#0e1e2e,#121c28); border-color:#4a88b8; }
+html.dark .card-moon .card-back  { background: linear-gradient(145deg,#121c28,#0e1e2e); border-color:#4a88b8; }
+
+/* MADD */
+.card-madd .card-front { background: linear-gradient(145deg,#f0faf4,#e8f5ec); border: 3px solid #4caf72; }
+.card-madd .card-back  { background: linear-gradient(145deg,#e8f5ec,#f0faf4); border: 3px solid #4caf72; }
+.card-madd .window-cutout { background: #4caf72; color: white; font-size: 1.3rem; width:38px; height:38px; border-radius:50%; }
+.madd-letter {
+display: inline-block;
+width: 50px; height: 55px;
+border: 3px dashed #4caf72;
+border-radius: 8px;
+margin: 0.3rem;
+background: rgba(76,175,114,0.08);
+position: relative;
+font-family: ‘Amiri’, serif;
+}
+.madd-letter::after {
+content: attr(data-letter);
+position: absolute;
+top:50%; left:50%;
+transform: translate(-50%,-50%);
+color: #2e7d52;
+opacity: 0.3;
+font-size: 2rem;
+}
+html.dark .card-madd .card-front,
+html.dark .card-madd .card-back { background: linear-gradient(145deg,#0e2018,#0a1c14); border-color:#2e8a52; }
+
+/* TA / HA */
+.card-ta-green .card-front, .card-ta-green .card-back { background: linear-gradient(145deg,#f0faf4,#e0f5ea); border: 3px solid #4caf72; }
+.card-ta-yellow .card-front, .card-ta-yellow .card-back { background: linear-gradient(145deg,#fffdf0,#fff8e0); border: 3px solid #f5a623; }
+.card-ta-red .card-front, .card-ta-red .card-back { background: linear-gradient(145deg,#fef5f5,#fdeaea); border: 3px solid #e05252; }
+.card-ta-green .window-cutout  { background: #4caf72; color: white; }
+.card-ta-yellow .window-cutout { background: #f5a623; color: white; }
+.card-ta-red .window-cutout    { background: #e05252; color: white; }
+.traffic-dot { width:18px; height:18px; border-radius:50%; display:inline-block; margin:0 3px; vertical-align:middle; }
+
+html.dark .card-ta-green .card-front,  html.dark .card-ta-green .card-back  { background: linear-gradient(145deg,#0e2018,#0a1a14); border-color:#2e8a52; }
+html.dark .card-ta-yellow .card-front, html.dark .card-ta-yellow .card-back { background: linear-gradient(145deg,#281e06,#221a04); border-color:#c07800; }
+html.dark .card-ta-red .card-front,    html.dark .card-ta-red .card-back    { background: linear-gradient(145deg,#2a0e0e,#220808); border-color:#c02020; }
+
+/* TANWIN */
+.card-tanwin-fat { width:180px; }
+.card-tanwin-dam, .card-tanwin-kas { width:180px; }
+.card-tanwin-fat .card-front, .card-tanwin-fat .card-back { background: linear-gradient(145deg,#fef3e8,#fde8cc); border: 3px solid #e8882a; min-height:240px; }
+.card-tanwin-dam .card-front, .card-tanwin-dam .card-back { background: linear-gradient(145deg,#ede9fe,#ddd5fc); border: 3px solid #8b5cf6; }
+.card-tanwin-kas .card-front, .card-tanwin-kas .card-back { background: linear-gradient(145deg,#fdf0f0,#fce0e0); border: 3px solid #d95252; }
+.tanwin-symbol { font-size:3rem; font-family:‘Amiri’,serif; font-weight:700; line-height:1; }
+.alif-staff { display:inline-block; width:4px; height:30px; background:#e8882a; border-radius:2px; margin-right:4px; vertical-align:bottom; opacity:0.5; }
+
+html.dark .card-tanwin-fat .card-front, html.dark .card-tanwin-fat .card-back { background: linear-gradient(145deg,#281a08,#221408); border-color:#c06010; }
+html.dark .card-tanwin-dam .card-front, html.dark .card-tanwin-dam .card-back { background: linear-gradient(145deg,#180e2e,#120828); border-color:#6030b8; }
+html.dark .card-tanwin-kas .card-front, html.dark .card-tanwin-kas .card-back { background: linear-gradient(145deg,#2a0a0a,#200808); border-color:#b02020; }
+
+/* FOOTER */
+footer {
+text-align: center;
+padding: 1.5rem 1rem;
+border-top: 1px solid var(–footer-border);
+margin-top: 1rem;
+}
+.footer-main { font-size: 0.75rem; color: var(–ink5); }
+.student-name {
+margin-top: 0.6rem;
+font-family: ‘Amiri’, serif;
+font-size: 1.1rem;
+font-weight: 700;
+color: var(–gold);
+}
+
+@media (max-width: 500px) {
+.card, .card-tanwin-fat, .card-tanwin-dam, .card-tanwin-kas { width: 155px; }
+.card-word { font-size: 2rem; }
+}
+</style>
+
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">
+  <span id="themeIcon">☀️</span><span id="themeLabel">نهاري</span>
+</button>
+
+<header>
+  <div class="magnifier-icon">🔍</div>
+  <h1>بطاقات <span>العدسة</span> الكاشفة</h1>
+  <p>اضغط على البطاقة لتكشف القاعدة!</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active-sun"    onclick="showSection('shams',  this,'active-sun'  )">☀ شمس وقمر</button>
+  <button class="tab-btn"              onclick="showSection('madd',   this,'active-madd' )">📦 صندوق المدود</button>
+  <button class="tab-btn"              onclick="showSection('ta',     this,'active-ta'   )">🚦 التاء والهاء</button>
+  <button class="tab-btn"              onclick="showSection('tanwin', this,'active-tanwin')">✨ تنوين المرح</button>
+</div>
+
+<!-- ===== SHAMS / QAMAR ===== -->
+
+<div class="section active" id="sec-shams">
+  <div class="section-title">
+    <h2>☀🌙 بطاقات شمس وقمر</h2>
+    <p>حواف صفراء = لام شمسية &nbsp;|&nbsp; حواف زرقاء = لام قمرية</p>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#f5c842;border:2px solid #d4a800"></div>اللام الشمسية تندغم</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#7ab8e0;border:2px solid #3a6f9e"></div>اللام القمرية تُنطق</div>
+  </div>
+  <div class="cards-grid">
+
+```
+<div class="card card-sun" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout">شّ</div>
+      <div class="card-word"><span class="lam-highlight">ال</span><span class="shaddah-letter">شَّ</span>مْسُ</div>
+      <div class="card-hint">اضغط لاكتشاف القاعدة</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">☀</div>
+      <div class="card-back-title">لام شمسية</div>
+      <div class="card-back-rule">اللام لا تُنطق!<br>تندغم في الحرف بعدها<br><span class="rule-badge" style="background:#fff3c0;color:#7a5500">الـ + شمس = الشَّمس</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-sun" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout">نّ</div>
+      <div class="card-word"><span class="lam-highlight">ال</span><span class="shaddah-letter">نُّ</span>ورُ</div>
+      <div class="card-hint">اضغط لاكتشاف القاعدة</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">💡</div>
+      <div class="card-back-title">لام شمسية</div>
+      <div class="card-back-rule">حرف النون شمسي<br>لاحظ الشدة على النون!<br><span class="rule-badge" style="background:#fff3c0;color:#7a5500">الـ + نور = النُّور</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-sun" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout">رّ</div>
+      <div class="card-word"><span class="lam-highlight">ال</span><span class="shaddah-letter">رَّ</span>حمنُ</div>
+      <div class="card-hint">اضغط لاكتشاف القاعدة</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">🌹</div>
+      <div class="card-back-title">لام شمسية</div>
+      <div class="card-back-rule">الراء من الحروف الشمسية<br><span class="rule-badge" style="background:#fff3c0;color:#7a5500">الـ + رحمن = الرَّحمن</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-moon" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout">لْ</div>
+      <div class="card-word"><span class="lam-highlight">الْـ</span>قَمَرُ</div>
+      <div class="card-hint">اضغط لاكتشاف القاعدة</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">🌙</div>
+      <div class="card-back-title">لام قمرية</div>
+      <div class="card-back-rule">اللام تُنطق واضحة!<br>لا شدة على الحرف التالي<br><span class="rule-badge" style="background:#ddeeff;color:#1a4f7a">الـ + قمر = الْقَمر</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-moon" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout">لْ</div>
+      <div class="card-word"><span class="lam-highlight">الْـ</span>كِتَابُ</div>
+      <div class="card-hint">اضغط لاكتشاف القاعدة</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">📚</div>
+      <div class="card-back-title">لام قمرية</div>
+      <div class="card-back-rule">الكاف حرف قمري<br>تسمع اللام واضحة!<br><span class="rule-badge" style="background:#ddeeff;color:#1a4f7a">الـ + كتاب = الْكِتاب</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-moon" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout">لْ</div>
+      <div class="card-word"><span class="lam-highlight">الْـ</span>بَيْتُ</div>
+      <div class="card-hint">اضغط لاكتشاف القاعدة</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">🏠</div>
+      <div class="card-back-title">لام قمرية</div>
+      <div class="card-back-rule">الباء حرف قمري<br>اسمع: الـ... بيت!<br><span class="rule-badge" style="background:#ddeeff;color:#1a4f7a">الـ + بيت = الْبَيت</span></div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ===== MADD ===== -->
+
+<div class="section" id="sec-madd">
+  <div class="section-title">
+    <h2>📦 بطاقات صندوق المدود</h2>
+    <p>ضع البطاقة فوق الكلمة... هل تناسب؟</p>
+  </div>
+  <div class="cards-grid">
+
+```
+<div class="card card-madd" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout">ا</div>
+      <div class="madd-letter" data-letter="ا"></div>
+      <div style="font-size:0.85rem;margin-top:0.5rem;color:#2e7d52;font-weight:600">مد الألف</div>
+      <div class="card-hint">اضغط لاكتشاف القاعدة</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">🔤</div>
+      <div class="card-back-title">مد الألف</div>
+      <div class="card-back-rule">يأتي بعد فتحة<br>كِتَ<span class="rule-highlight" style="background:#c8f0d8">ا</span>بٌ &nbsp; بَ<span class="rule-highlight" style="background:#c8f0d8">ا</span>بٌ<br><span class="rule-badge" style="background:#c8f0d8;color:#1a5c30">صوت "آ" ممدود</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-madd" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout">و</div>
+      <div class="madd-letter" data-letter="و"></div>
+      <div style="font-size:0.85rem;margin-top:0.5rem;color:#2e7d52;font-weight:600">مد الواو</div>
+      <div class="card-hint">اضغط لاكتشاف القاعدة</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">🔤</div>
+      <div class="card-back-title">مد الواو</div>
+      <div class="card-back-rule">يأتي بعد ضمة<br>نُ<span class="rule-highlight" style="background:#c8f0d8">و</span>رٌ &nbsp; يَقُ<span class="rule-highlight" style="background:#c8f0d8">و</span>لُ<br><span class="rule-badge" style="background:#c8f0d8;color:#1a5c30">صوت "أو" ممدود</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-madd" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout">ي</div>
+      <div class="madd-letter" data-letter="ي"></div>
+      <div style="font-size:0.85rem;margin-top:0.5rem;color:#2e7d52;font-weight:600">مد الياء</div>
+      <div class="card-hint">اضغط لاكتشاف القاعدة</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">🔤</div>
+      <div class="card-back-title">مد الياء</div>
+      <div class="card-back-rule">يأتي بعد كسرة<br>كِ<span class="rule-highlight" style="background:#c8f0d8">ي</span>لٌ &nbsp; جَمِ<span class="rule-highlight" style="background:#c8f0d8">ي</span>لٌ<br><span class="rule-badge" style="background:#c8f0d8;color:#1a5c30">صوت "إي" ممدود</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-madd" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout">ا</div>
+      <div class="card-word">كِتَ<span style="color:#2e7d52;font-weight:900">ا</span>بٌ</div>
+      <div class="card-hint">أين حرف المد؟</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">📖</div>
+      <div class="card-back-title">كِتَابٌ</div>
+      <div class="card-back-rule">الألف بعد الفتحة<br>كِتَ + <span class="rule-highlight" style="background:#c8f0d8">ا</span> + بٌ<br><span class="rule-badge" style="background:#c8f0d8;color:#1a5c30">مد الألف ✓</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-madd" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout">و</div>
+      <div class="card-word">نُ<span style="color:#2e7d52;font-weight:900">و</span>رٌ</div>
+      <div class="card-hint">أين حرف المد؟</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">💡</div>
+      <div class="card-back-title">نُورٌ</div>
+      <div class="card-back-rule">الواو بعد الضمة<br>نُ + <span class="rule-highlight" style="background:#c8f0d8">و</span> + رٌ<br><span class="rule-badge" style="background:#c8f0d8;color:#1a5c30">مد الواو ✓</span></div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ===== TA / HA ===== -->
+
+<div class="section" id="sec-ta">
+  <div class="section-title">
+    <h2>🚦 بطاقات التاء والهاء</h2>
+    <p>نظام الإشارة الضوئية للتمييز بينهم</p>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#4caf72"></div>أخضر = تاء مفتوحة (ت)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f5a623"></div>أصفر = تاء مربوطة (ة)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#e05252"></div>أحمر = هاء (ه)</div>
+  </div>
+  <div class="cards-grid">
+
+```
+<div class="card card-ta-green" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout">ت</div>
+      <div style="margin-bottom:0.3rem">
+        <span class="traffic-dot" style="background:#4caf72;box-shadow:0 0 6px #4caf72"></span>
+        <span class="traffic-dot" style="background:#e0e0e0"></span>
+        <span class="traffic-dot" style="background:#e0e0e0"></span>
+      </div>
+      <div class="card-word">بَيْ<span style="color:#2e7d52">ت</span></div>
+      <div class="card-hint">اضغط لاكتشاف القاعدة</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">🏠</div>
+      <div class="card-back-title" style="color:#2e7d52">تاء مفتوحة ✓</div>
+      <div class="card-back-rule">قف عليها بالسكون...<br>تسمع: بَيْ<strong>تْ</strong> ← تاء!</div>
+      <div class="sound-test">🔊 اختبار: "بيتْ" = ت مفتوحة</div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-ta-green" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout">ت</div>
+      <div style="margin-bottom:0.3rem">
+        <span class="traffic-dot" style="background:#4caf72;box-shadow:0 0 6px #4caf72"></span>
+        <span class="traffic-dot" style="background:#e0e0e0"></span>
+        <span class="traffic-dot" style="background:#e0e0e0"></span>
+      </div>
+      <div class="card-word">قَالَ<span style="color:#2e7d52">ت</span></div>
+      <div class="card-hint">اضغط لاكتشاف القاعدة</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">🗣️</div>
+      <div class="card-back-title" style="color:#2e7d52">تاء الفاعل ✓</div>
+      <div class="card-back-rule">تاء مفتوحة في الأفعال<br>قف: قَالَ<strong>تْ</strong> ← تاء!</div>
+      <div class="sound-test">🔊 اختبار: "قالتْ" = ت مفتوحة</div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-ta-yellow" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout">ة</div>
+      <div style="margin-bottom:0.3rem">
+        <span class="traffic-dot" style="background:#e0e0e0"></span>
+        <span class="traffic-dot" style="background:#f5a623;box-shadow:0 0 6px #f5a623"></span>
+        <span class="traffic-dot" style="background:#e0e0e0"></span>
+      </div>
+      <div class="card-word">مَدْرَسَ<span style="color:#b06000">ة</span></div>
+      <div class="card-hint">اضغط لاكتشاف القاعدة</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">🏫</div>
+      <div class="card-back-title" style="color:#b06000">تاء مربوطة ⚠</div>
+      <div class="card-back-rule">قف عليها...<br>تسمع: مَدْرَسَ<strong>هْ</strong> ← هاء!</div>
+      <div class="sound-test">🔊 اختبار: "مدرسَهْ" = ة مربوطة</div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-ta-yellow" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout">ة</div>
+      <div style="margin-bottom:0.3rem">
+        <span class="traffic-dot" style="background:#e0e0e0"></span>
+        <span class="traffic-dot" style="background:#f5a623;box-shadow:0 0 6px #f5a623"></span>
+        <span class="traffic-dot" style="background:#e0e0e0"></span>
+      </div>
+      <div class="card-word">شَجَرَ<span style="color:#b06000">ة</span></div>
+      <div class="card-hint">اضغط لاكتشاف القاعدة</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">🌳</div>
+      <div class="card-back-title" style="color:#b06000">تاء مربوطة ⚠</div>
+      <div class="card-back-rule">عند الوقف تصبح هاء<br>شَجَرَ<strong>هْ</strong></div>
+      <div class="sound-test">🔊 اختبار: "شجرَهْ" = ة مربوطة</div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-ta-red" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout">ه</div>
+      <div style="margin-bottom:0.3rem">
+        <span class="traffic-dot" style="background:#e0e0e0"></span>
+        <span class="traffic-dot" style="background:#e0e0e0"></span>
+        <span class="traffic-dot" style="background:#e05252;box-shadow:0 0 6px #e05252"></span>
+      </div>
+      <div class="card-word">وَجْ<span style="color:#c02020">ه</span></div>
+      <div class="card-hint">اضغط لاكتشاف القاعدة</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">😊</div>
+      <div class="card-back-title" style="color:#c02020">هاء أصلية ✗</div>
+      <div class="card-back-rule">تُنطق هاء دائماً<br>وَجْ<strong>هْ</strong> ... وَجْ<strong>هٌ</strong></div>
+      <div class="sound-test">🔊 دائماً: "وجهْ" = هاء</div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ===== TANWIN ===== -->
+
+<div class="section" id="sec-tanwin">
+  <div class="section-title">
+    <h2>✨ بطاقات تنوين المرح</h2>
+    <p>بطاقة الفتح أطول تمثيلاً لـ"العصا" التي يستند عليها التنوين</p>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#e8882a"></div>تنوين الفتح (ً) — بطاقة أطول</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#8b5cf6"></div>تنوين الضم (ٌ)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#d95252"></div>تنوين الكسر (ٍ)</div>
+  </div>
+  <div class="cards-grid">
+
+```
+<div class="card card-tanwin-fat" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout" style="background:#e8882a;color:white;font-size:0.9rem">ً</div>
+      <div class="tanwin-symbol">كِتَابً<span style="font-size:1rem;color:#e8882a;vertical-align:super">ا</span></div>
+      <div style="font-size:0.8rem;color:#8a5000;margin-top:0.3rem"><span class="alif-staff"></span>العصا (الألف)</div>
+      <div class="card-hint">البطاقة أطول = الألف</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">📏</div>
+      <div class="card-back-title" style="color:#8a5000">تنوين الفتح</div>
+      <div class="card-back-rule">يُكتب مع ألف في النهاية<br>كِتَاب + <span class="rule-highlight" style="background:#fde8cc">ً</span> = كِتَابًا<br><em style="font-size:0.7rem">(إلا مع التاء المربوطة والهمزة)</em></div>
+      <div class="sound-test">🔊 ينطق: "كتابَن"</div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-tanwin-fat" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout" style="background:#e8882a;color:white;font-size:0.9rem">ً</div>
+      <div class="tanwin-symbol">طَالِبً<span style="font-size:1rem;color:#e8882a;vertical-align:super">ا</span></div>
+      <div style="font-size:0.8rem;color:#8a5000;margin-top:0.3rem"><span class="alif-staff"></span>لاحظ الألف!</div>
+      <div class="card-hint">اضغط لاكتشاف القاعدة</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">🎒</div>
+      <div class="card-back-title" style="color:#8a5000">تنوين الفتح</div>
+      <div class="card-back-rule">طَالِب + ً = طَالِبًا<br>الألف عصا التنوين!</div>
+      <div class="sound-test">🔊 ينطق: "طالبَن"</div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-tanwin-dam" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout" style="background:#8b5cf6;color:white">ٌ</div>
+      <div class="tanwin-symbol" style="color:#4c1d95">كِتَابٌ</div>
+      <div class="card-hint">اضغط لاكتشاف القاعدة</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">📗</div>
+      <div class="card-back-title" style="color:#4c1d95">تنوين الضم</div>
+      <div class="card-back-rule">ضمتان فوق الحرف<br>لا يحتاج ألفاً<br><span class="rule-badge" style="background:#ddd5fc;color:#4c1d95">كِتَابٌ ✓</span></div>
+      <div class="sound-test">🔊 ينطق: "كتابُن"</div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-tanwin-kas" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout" style="background:#d95252;color:white">ٍ</div>
+      <div class="tanwin-symbol" style="color:#8b1a1a">كِتَابٍ</div>
+      <div class="card-hint">اضغط لاكتشاف القاعدة</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">📕</div>
+      <div class="card-back-title" style="color:#8b1a1a">تنوين الكسر</div>
+      <div class="card-back-rule">كسرتان تحت الحرف<br>لا يحتاج ألفاً<br><span class="rule-badge" style="background:#fce0e0;color:#8b1a1a">كِتَابٍ ✓</span></div>
+      <div class="sound-test">🔊 ينطق: "كتابِن"</div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-tanwin-dam" onclick="flipCard(this)">
+  <div class="card-inner">
+    <div class="card-front">
+      <div class="dots-pattern"></div>
+      <div class="window-cutout" style="background:#e8882a;color:white;font-size:0.7rem">استثناء</div>
+      <div class="tanwin-symbol" style="color:#5a3000;font-size:2rem">مَدْرَسَةً</div>
+      <div style="font-size:0.72rem;color:#8a5000;margin-top:0.3rem">⚠ تنوين فتح بدون ألف!</div>
+      <div class="tap-indicator">↻ اقلب</div>
+    </div>
+    <div class="card-back">
+      <div class="dots-pattern"></div>
+      <div class="card-icon">⚠️</div>
+      <div class="card-back-title" style="color:#8a5000">استثناء التاء المربوطة</div>
+      <div class="card-back-rule">التاء المربوطة + تنوين فتح<br>لا تحتاج ألفاً!<br>مَدْرَسَ<span class="rule-highlight" style="background:#fde8cc">ةً</span> ✓</div>
+      <div class="sound-test">🔊 ينطق: "مدرستَن"</div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-main">بطاقات العدسة الكاشفة &nbsp;·&nbsp; للتعليم التفاعلي &nbsp;🔍</div>
+  <div class="student-name">✦ عمل الطالب وسيم عواض العيلي ✦</div>
+</footer>
+
+<script>
+  // ── THEME ──
+  const themeBtn   = document.getElementById('themeBtn');
+  const themeIcon  = document.getElementById('themeIcon');
+  const themeLabel = document.getElementById('themeLabel');
+
+  function applyTheme(dark) {
+    document.documentElement.classList.toggle('dark', dark);
+    themeIcon.textContent  = dark ? '🌙' : '☀️';
+    themeLabel.textContent = dark ? 'ليلي' : 'نهاري';
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  }
+
+  function toggleTheme() {
+    applyTheme(!document.documentElement.classList.contains('dark'));
+  }
+
+  const savedTheme = localStorage.getItem('theme');
+  applyTheme(savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+  // ── CARDS ──
+  function flipCard(card) { card.classList.toggle('flipped'); }
+
+  document.querySelectorAll('.card-back').forEach(back => {
+    const ind = document.createElement('div');
+    ind.className = 'tap-indicator';
+    ind.textContent = '↩ اضغط للرجوع';
+    back.appendChild(ind);
+  });
+
+  // ── TABS ──
+  const allTabs = document.querySelectorAll('.tab-btn');
+  const sections = {
+    shams:  document.getElementById('sec-shams'),
+    madd:   document.getElementById('sec-madd'),
+    ta:     document.getElementById('sec-ta'),
+    tanwin: document.getElementById('sec-tanwin'),
+  };
+
+  function showSection(name, tabEl, activeClass) {
+    Object.values(sections).forEach(s => s.classList.remove('active'));
+    allTabs.forEach(t => t.classList.remove('active-sun','active-madd','active-ta','active-tanwin'));
+    sections[name].classList.add('active');
+    tabEl.classList.add(activeClass);
+    sections[name].querySelectorAll('.card').forEach(c => c.classList.remove('flipped'));
+  }
+</script>
+
+</body>
+</html>
